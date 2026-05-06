@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forwarding - QuickBooks MCP Personal Use</title>
+<link rel="stylesheet" href="style.css">
+<meta name="referrer" content="no-referrer">
+</head>
+<body>
+<h1>Forwarding to local application</h1>
+<p>This page is the registered HTTPS callback for the personal-use QuickBooks
+MCP integration. It immediately forwards the OAuth response to a local
+listener at <code>http://localhost:8080/callback</code> running on the
+authorizing user's own computer.</p>
+
+<p id="status">Forwarding...</p>
+
+<noscript>
+  <p><strong>JavaScript is required.</strong> Enable JavaScript and reload
+  this page, or copy the full URL (including the <code>?code=...</code>
+  parameters) into a browser tab on the same computer that is running the
+  local listener, replacing the host with <code>http://localhost:8080</code>.
+  </p>
+</noscript>
+
+<script>
+(function () {
+  var qs = window.location.search || "";
+  var target = "http://localhost:8080/callback" + qs;
+  var status = document.getElementById("status");
+  if (!qs || qs === "?") {
+    status.textContent = "No OAuth parameters received. Nothing to forward.";
+    return;
+  }
+  status.textContent = "Forwarding to local listener...";
+  // Replace so this page does not stay in browser history.
+  window.location.replace(target);
+})();
+</script>
+
+<p class="muted">If the forward fails, ensure the local auth helper script
+is running (<code>uv run auth_helper.py</code>) and that nothing else is
+bound to port 8080 on the local machine.</p>
+</body>
+</html>
