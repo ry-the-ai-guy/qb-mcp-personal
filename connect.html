@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect - QuickBooks MCP Personal Use</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="eula.html">Terms</a>
+  <a href="connect.html">Connect</a>
+  <a href="disconnect.html">Disconnect</a>
+</nav>
+
+<h1>Connect or Reconnect</h1>
+
+<p>This is a personal-use integration. Connection to QuickBooks Online is
+performed locally from the user's own computer.</p>
+
+<h2>To connect (or reconnect)</h2>
+<ol>
+  <li>Open a terminal on the computer where the MCP server is installed.</li>
+  <li>Navigate to the
+    <a href="https://github.com/shanebrady77/quickbooks-mcp-server">quickbooks-mcp-server</a>
+    repository folder.</li>
+  <li>Run <code>uv run auth_helper.py</code>.</li>
+  <li>The script will open a browser window to Intuit's authorization page.</li>
+  <li>Sign in and approve access; the script writes a fresh refresh token to
+    the local <code>.env</code> file.</li>
+</ol>
+
+<p>If the integration ever stops working because the refresh token has
+expired or been revoked, repeat the steps above to reconnect.</p>
+</body>
+</html>

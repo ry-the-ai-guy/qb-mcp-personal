@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disconnect - QuickBooks MCP Personal Use</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="eula.html">Terms</a>
+  <a href="connect.html">Connect</a>
+  <a href="disconnect.html">Disconnect</a>
+</nav>
+
+<h1>Disconnect</h1>
+
+<p>You have disconnected the QuickBooks MCP integration, or you have arrived
+at this page because Intuit redirected you here after a disconnect event.</p>
+
+<h2>What this means</h2>
+<p>The integration's access token to your QuickBooks Online company has been
+revoked. The local MCP server will no longer be able to query your
+QuickBooks data until you reconnect.</p>
+
+<h2>Cleaning up local credentials</h2>
+<p>For complete removal, the user should also delete the local
+<code>.env</code> file in the
+<a href="https://github.com/shanebrady77/quickbooks-mcp-server">quickbooks-mcp-server</a>
+repository folder. That file contains the OAuth client identifier, client
+secret, refresh token, and company identifier.</p>
+
+<h2>To reconnect later</h2>
+<p>See the <a href="connect.html">Connect or Reconnect</a> page.</p>
+</body>
+</html>
